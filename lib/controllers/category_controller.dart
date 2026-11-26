@@ -7,6 +7,7 @@ class CategoryController extends GetxController {
   static const String boxName = 'categories';
 
   final RxList<CategoryModel> categories = <CategoryModel>[].obs;
+  final Rxn<CategoryModel> selectedCategory = Rxn<CategoryModel>();
   late final Box<CategoryModel> _categoryBox;
 
   @override
@@ -50,6 +51,13 @@ class CategoryController extends GetxController {
 
   void loadCategories() {
     categories.assignAll(_categoryBox.values);
+    if (selectedCategory.value == null && categories.isNotEmpty) {
+      selectedCategory.value = categories.first;
+    }
+  }
+
+  void selectCategory(CategoryModel category) {
+    selectedCategory.value = category;
   }
 
   Future<int> addCategory(CategoryModel category) async {

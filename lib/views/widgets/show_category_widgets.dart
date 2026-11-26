@@ -30,7 +30,10 @@ class _ShowCategoryWidgetsState extends State<ShowCategoryWidgets> {
             final isSelected = index == _selectedIndex;
 
             return InkWell(
-              onTap: () => setState(() => _selectedIndex = index),
+              onTap: () {
+                setState(() => _selectedIndex = index);
+                controller.selectCategory(category);
+              },
               borderRadius: BorderRadius.circular(12),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 180),

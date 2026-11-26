@@ -55,8 +55,8 @@ class HomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: 96),
               const ShowCategoryWidgets(),
-              const SizedBox(height: 16,),
-              ShowCofferrWidgets()
+              const SizedBox(height: 16),
+              const ShowCofferrWidgets(),
             ],
           ),
           Positioned(
