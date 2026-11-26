@@ -1,5 +1,5 @@
 import 'package:coffee_shop_applications/res/string.dart';
-import 'package:coffee_shop_applications/views/widgets/app_widgets/bottombavigationbar_widgets.dart';
+import 'package:coffee_shop_applications/views/widgets/app_widgets/bottomnavigationbar_widgets.dart';
 import 'package:coffee_shop_applications/views/widgets/search_widgets.dart';
 import 'package:coffee_shop_applications/views/widgets/set_location.dart';
 import 'package:coffee_shop_applications/views/widgets/show_category_widgets.dart';
