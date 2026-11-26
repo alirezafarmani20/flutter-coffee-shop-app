@@ -1,5 +1,7 @@
 import 'package:coffee_shop_applications/controllers/category_controller.dart';
+import 'package:coffee_shop_applications/controllers/coffee_controller.dart';
 import 'package:coffee_shop_applications/models/category_model.dart';
+import 'package:coffee_shop_applications/models/coffee_model.dart';
 import 'package:coffee_shop_applications/routes/app_route.dart';
 import 'package:coffee_shop_applications/themes/theme.dart';
 import 'package:get/get.dart';
@@ -13,7 +15,11 @@ Future<void> main() async {
   await Hive.initFlutter();
   Hive.registerAdapters();
   await Hive.openBox<CategoryModel>(CategoryController.boxName);
-  Get.put(CategoryController());
+  await Hive.openBox<CoffeeModel>(CoffeeController.boxName);
+  final categoryController = Get.put(CategoryController());
+  await categoryController.seedDefaultCategories();
+  categoryController.loadCategories();
+  Get.put(CoffeeController());
 
   runApp(const MyApp());
 }
