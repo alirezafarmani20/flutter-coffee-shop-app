@@ -1,6 +1,7 @@
 import 'package:coffee_shop_applications/res/string.dart';
 import 'package:coffee_shop_applications/views/widgets/search_widgets.dart';
 import 'package:coffee_shop_applications/views/widgets/set_location.dart';
+import 'package:coffee_shop_applications/views/widgets/show_category_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -51,6 +52,8 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
               ),
+              const SizedBox(height: 96),
+              const ShowCategoryWidgets(),
             ],
           ),
           Positioned(

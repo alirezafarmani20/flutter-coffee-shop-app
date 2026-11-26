@@ -1,5 +1,8 @@
+import 'package:coffee_shop_applications/controllers/category_controller.dart';
+import 'package:coffee_shop_applications/models/category_model.dart';
 import 'package:coffee_shop_applications/routes/app_route.dart';
 import 'package:coffee_shop_applications/themes/theme.dart';
+import 'package:get/get.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,6 +12,8 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   Hive.registerAdapters();
+  await Hive.openBox<CategoryModel>(CategoryController.boxName);
+  Get.put(CategoryController());
 
   runApp(const MyApp());
 }
