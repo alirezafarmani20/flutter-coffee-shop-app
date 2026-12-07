@@ -45,6 +45,16 @@ flutter analyze
 flutter test
 ```
 
+## Build an Android APK
+
+Create a release APK locally with:
+
+```bash
+flutter build apk --release
+```
+
+The APK is generated at `build/app/outputs/flutter-apk/app-release.apk`. Build outputs are ignored by Git and are not committed to the repository or attached to GitHub Releases.
+
 ## Project structure
 
 ```text

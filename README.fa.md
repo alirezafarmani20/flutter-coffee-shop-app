@@ -45,6 +45,16 @@ flutter analyze
 flutter test
 ```
 
+## ساخت فایل APK اندروید
+
+برای ساخت APK نسخه‌ی Release روی سیستم خودتان اجرا کنید:
+
+```bash
+flutter build apk --release
+```
+
+فایل خروجی در مسیر `build/app/outputs/flutter-apk/app-release.apk` ساخته می‌شود. فایل‌های خروجی ساخت توسط Git نادیده گرفته می‌شوند و در مخزن یا Releaseهای GitHub قرار نمی‌گیرند.
+
 ## ساختار پروژه
 
 ```text
