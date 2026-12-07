@@ -178,5 +178,28 @@ class CoffeeController extends GetxController {
     }
   }
 
+  /// Reduces the quantity or removes the coffee when it reaches zero.
+  void decreaseCartQuantity(CoffeeModel coffee) {
+    final existingIndex = cartItems.indexWhere(
+      (item) => item.coffee.title == coffee.title,
+    );
+    if (existingIndex == -1) return;
+
+    final existingItem = cartItems[existingIndex];
+    if (existingItem.quantity == 1) {
+      cartItems.removeAt(existingIndex);
+    } else {
+      cartItems[existingIndex] = OrderItemModel(
+        coffee: existingItem.coffee,
+        quantity: existingItem.quantity - 1,
+      );
+    }
+  }
+
+  /// Empties the cart after an order is submitted.
+  void clearCart() {
+    cartItems.clear();
+  }
+
   int get cartCount => cartItems.fold(0, (sum, item) => sum + item.quantity);
 }

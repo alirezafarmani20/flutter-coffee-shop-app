@@ -47,13 +47,16 @@ class _BottombavigationbarWidgetsState
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: List.generate(_icons.length, (index) {
-          final isSelected = currentLocation == '/favorit'
-              ? index == 1
-              : currentLocation == '/home' && _selectedIndex < 2
+          final isSelected = currentLocation == '/home'
               ? index == 0
+              : currentLocation == '/favorit'
+              ? index == 1
+              : currentLocation == '/order'
+              ? index == 2
               : index == _selectedIndex;
 
           return InkWell(
+            key: ValueKey('bottom-navigation-$index'),
             onTap: () {
               if (index == 0) {
                 setState(() => _selectedIndex = 0);
@@ -61,6 +64,9 @@ class _BottombavigationbarWidgetsState
               } else if (index == 1) {
                 setState(() => _selectedIndex = 1);
                 context.go('/favorit');
+              } else if (index == 2) {
+                setState(() => _selectedIndex = 2);
+                context.go('/order');
               } else {
                 setState(() => _selectedIndex = index);
               }

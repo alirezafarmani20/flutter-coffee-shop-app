@@ -237,12 +237,7 @@ class _CoffeeDetailScreenState extends State<CoffeeDetailScreen> {
         price: coffee.price,
         onBuy: () {
           controller.addToCart(coffee);
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Coffee added to cart'),
-              duration: Duration(seconds: 1),
-            ),
-          );
+          context.push('/order');
         },
       ),
     );
