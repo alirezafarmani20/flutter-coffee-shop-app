@@ -2,6 +2,12 @@
 
 [English](README.md)
 
+## 📥 دریافت برنامه
+
+[![Download APK](https://img.shields.io/badge/Download-APK-green?style=for-the-badge&logo=android)](https://github.com/alirezafarmani20/flutter-coffee-shop-app/releases/latest/download/app-release.apk)
+
+آخرین نسخه‌ی اپلیکیشن کافه را برای تست دانلود و نصب کنید.
+
 اپلیکیشن فروش قهوه با Flutter که امکان مشاهده‌ی محصولات، ذخیره‌ی علاقه‌مندی‌ها، مدیریت سفارش و دیدن اعلان‌های داخل برنامه را فراهم می‌کند.
 
 ## امکانات

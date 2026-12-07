@@ -2,6 +2,12 @@
 
 [فارسی](README.fa.md)
 
+## 📥 Download App
+
+[![Download APK](https://img.shields.io/badge/Download-APK-green?style=for-the-badge&logo=android)](https://github.com/alirezafarmani20/flutter-coffee-shop-app/releases/latest/download/app-release.apk)
+
+Download and install the latest version of Coffee Shop App.
+
 A Flutter coffee shop application for browsing coffee, saving favorites, managing an order, and viewing in-app notifications.
 
 ## Features
