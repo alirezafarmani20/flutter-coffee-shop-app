@@ -1,3 +1,4 @@
+// Verifies cart quantity changes and checkout notifications.
 import 'package:coffee_shop_applications/controllers/coffee_controller.dart';
 import 'package:coffee_shop_applications/models/coffee_model.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,11 +19,16 @@ void main() {
     controller.addToCart(coffee);
     controller.addToCart(coffee);
     expect(controller.cartItems.single.quantity, 2);
+    expect(controller.notifications.length, 2);
+    expect(controller.unreadNotificationCount, 2);
 
     controller.decreaseCartQuantity(coffee);
     expect(controller.cartItems.single.quantity, 1);
 
     controller.decreaseCartQuantity(coffee);
     expect(controller.cartItems, isEmpty);
+
+    controller.addOrderConfirmedNotification();
+    expect(controller.notifications.first.title, 'Order confirmed');
   });
 }

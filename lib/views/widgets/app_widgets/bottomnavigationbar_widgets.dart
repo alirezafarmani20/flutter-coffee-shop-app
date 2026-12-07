@@ -1,5 +1,7 @@
+import 'package:coffee_shop_applications/controllers/coffee_controller.dart';
 import 'package:coffee_shop_applications/res/color.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -53,6 +55,8 @@ class _BottombavigationbarWidgetsState
               ? index == 1
               : currentLocation == '/order'
               ? index == 2
+              : currentLocation == '/notfication'
+              ? index == 3
               : index == _selectedIndex;
 
           return InkWell(
@@ -69,6 +73,7 @@ class _BottombavigationbarWidgetsState
                 context.go('/order');
               } else {
                 setState(() => _selectedIndex = index);
+                context.go('/notfication');
               }
             },
             borderRadius: BorderRadius.circular(24),
@@ -78,17 +83,47 @@ class _BottombavigationbarWidgetsState
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  SvgPicture.asset(
-                    _icons[index],
-                    width: 24,
-                    height: 24,
-                    colorFilter: ColorFilter.mode(
-                      isSelected
-                          ? AppColor.primaryColor
-                          : const Color(0xffA2A2A2),
-                      BlendMode.srcIn,
-                    ),
-                  ),
+                  if (index == 3)
+                    Obx(() {
+                      final unreadCount =
+                          Get.find<CoffeeController>().unreadNotificationCount;
+                      return Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          _buildIcon(index, isSelected),
+                          if (unreadCount > 0)
+                            Positioned(
+                              right: -7,
+                              top: -5,
+                              child: Container(
+                                constraints: const BoxConstraints(
+                                  minWidth: 16,
+                                  minHeight: 16,
+                                ),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 4,
+                                ),
+                                decoration: const BoxDecoration(
+                                  color: Color(0xffE74C3C),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Center(
+                                  child: Text(
+                                    unreadCount > 99 ? '99+' : '$unreadCount',
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 9,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      );
+                    })
+                  else
+                    _buildIcon(index, isSelected),
                   const SizedBox(height: 6),
                   AnimatedContainer(
                     duration: const Duration(milliseconds: 180),
@@ -104,6 +139,18 @@ class _BottombavigationbarWidgetsState
             ),
           );
         }),
+      ),
+    );
+  }
+
+  Widget _buildIcon(int index, bool isSelected) {
+    return SvgPicture.asset(
+      _icons[index],
+      width: 24,
+      height: 24,
+      colorFilter: ColorFilter.mode(
+        isSelected ? AppColor.primaryColor : const Color(0xffA2A2A2),
+        BlendMode.srcIn,
       ),
     );
   }

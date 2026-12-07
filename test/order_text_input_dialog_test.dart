@@ -1,3 +1,4 @@
+// Ensures canceling order dialogs leaves values unchanged.
 import 'package:coffee_shop_applications/views/widgets/order_widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

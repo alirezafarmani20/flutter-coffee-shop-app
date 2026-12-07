@@ -1,4 +1,5 @@
 import 'package:coffee_shop_applications/controllers/coffee_controller.dart';
+import 'package:coffee_shop_applications/models/app_notification.dart';
 import 'package:coffee_shop_applications/models/coffee_model.dart';
 import 'package:coffee_shop_applications/models/order_model.dart';
 import 'package:get/get.dart';
@@ -13,6 +14,9 @@ class TestCoffeeController extends GetxController implements CoffeeController {
 
   @override
   final RxList<OrderItemModel> cartItems = <OrderItemModel>[].obs;
+
+  @override
+  final RxList<AppNotification> notifications = <AppNotification>[].obs;
 
   @override
   bool isFavorite(CoffeeModel coffee) {
@@ -42,7 +46,43 @@ class TestCoffeeController extends GetxController implements CoffeeController {
         quantity: item.quantity + 1,
       );
     }
+
+    notifications.insert(
+      0,
+      AppNotification(
+        title: 'Added to cart',
+        message: '${coffee.title} is now in your cart.',
+        createdAt: DateTime.now(),
+        type: AppNotificationType.productAdded,
+      ),
+    );
   }
+
+  @override
+  void addOrderConfirmedNotification() {
+    notifications.insert(
+      0,
+      AppNotification(
+        title: 'Order confirmed',
+        message: 'Your order was placed successfully.',
+        createdAt: DateTime.now(),
+        type: AppNotificationType.orderConfirmed,
+      ),
+    );
+  }
+
+  @override
+  void markNotificationsAsRead() {
+    notifications.assignAll(
+      notifications
+          .map((notification) => notification.copyWith(isRead: true))
+          .toList(),
+    );
+  }
+
+  @override
+  int get unreadNotificationCount =>
+      notifications.where((notification) => !notification.isRead).length;
 
   @override
   void decreaseCartQuantity(CoffeeModel coffee) {

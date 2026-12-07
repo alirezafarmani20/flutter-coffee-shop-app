@@ -1,3 +1,4 @@
+// Tests order editing, totals, quantity changes, and checkout.
 import 'package:coffee_shop_applications/models/order_model.dart';
 import 'package:coffee_shop_applications/views/screens/order_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -160,6 +161,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(controller.cartItems, isEmpty);
+    expect(controller.notifications.first.title, 'Order confirmed');
     expect(find.text('Home screen'), findsOneWidget);
   });
 }

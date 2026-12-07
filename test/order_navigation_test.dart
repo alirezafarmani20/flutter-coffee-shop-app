@@ -1,4 +1,5 @@
 import 'package:coffee_shop_applications/views/screens/order_screen.dart';
+// Confirms the bag tab opens the order screen.
 import 'package:coffee_shop_applications/views/widgets/app_widgets/bottomnavigationbar_widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';

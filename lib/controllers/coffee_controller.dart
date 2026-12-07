@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:hive_ce/hive.dart';
 
+import '../models/app_notification.dart';
 import '../models/category_model.dart';
 import '../models/coffee_model.dart';
 import '../models/order_model.dart';
@@ -12,6 +13,7 @@ class CoffeeController extends GetxController {
   final RxList<CoffeeModel> coffees = <CoffeeModel>[].obs;
   final RxList<CoffeeModel> favoriteCoffees = <CoffeeModel>[].obs;
   final RxList<OrderItemModel> cartItems = <OrderItemModel>[].obs;
+  final RxList<AppNotification> notifications = <AppNotification>[].obs;
   late final Box<CoffeeModel> _coffeeBox;
 
   @override
@@ -176,6 +178,49 @@ class CoffeeController extends GetxController {
         quantity: existingItem.quantity + 1,
       );
     }
+
+    _addNotification(
+      title: 'Added to cart',
+      message: '${coffee.title} is now in your cart.',
+      type: AppNotificationType.productAdded,
+    );
+  }
+
+  /// Adds a notification after a successful checkout.
+  void addOrderConfirmedNotification() {
+    _addNotification(
+      title: 'Order confirmed',
+      message: 'Your order was placed successfully.',
+      type: AppNotificationType.orderConfirmed,
+    );
+  }
+
+  /// Marks all notifications as read when the user opens the notification list.
+  void markNotificationsAsRead() {
+    notifications.assignAll(
+      notifications
+          .map((notification) => notification.copyWith(isRead: true))
+          .toList(),
+    );
+  }
+
+  int get unreadNotificationCount =>
+      notifications.where((notification) => !notification.isRead).length;
+
+  void _addNotification({
+    required String title,
+    required String message,
+    required AppNotificationType type,
+  }) {
+    notifications.insert(
+      0,
+      AppNotification(
+        title: title,
+        message: message,
+        createdAt: DateTime.now(),
+        type: type,
+      ),
+    );
   }
 
   /// Reduces the quantity or removes the coffee when it reaches zero.

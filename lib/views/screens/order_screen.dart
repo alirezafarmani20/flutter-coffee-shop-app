@@ -190,6 +190,7 @@ class _OrderScreenState extends State<OrderScreen> {
     final controller = Get.find<CoffeeController>();
     if (controller.cartItems.isEmpty) return;
 
+    controller.addOrderConfirmedNotification();
     controller.clearCart();
     ScaffoldMessenger.of(
       context,

@@ -1,3 +1,4 @@
+// Tests coffee detail interactions and the Buy Now flow.
 import 'package:coffee_shop_applications/views/screens/coffee_detail_screen.dart';
 import 'package:coffee_shop_applications/views/screens/order_screen.dart';
 import 'package:coffee_shop_applications/views/widgets/coffee_detail_widgets.dart';

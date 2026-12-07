@@ -2,6 +2,7 @@ import 'package:coffee_shop_applications/models/coffee_model.dart';
 import 'package:coffee_shop_applications/views/screens/coffee_detail_screen.dart';
 import 'package:coffee_shop_applications/views/screens/favorit_screen.dart';
 import 'package:coffee_shop_applications/views/screens/home_screen.dart';
+import 'package:coffee_shop_applications/views/screens/notfication_screen.dart';
 import 'package:coffee_shop_applications/views/screens/onboarding_screen.dart';
 import 'package:coffee_shop_applications/views/screens/order_screen.dart';
 import 'package:go_router/go_router.dart';
@@ -27,5 +28,9 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) => const FavoritScreen(),
     ),
     GoRoute(path: '/order', builder: (context, state) => const OrderScreen()),
+    GoRoute(
+      path: '/notfication',
+      builder: (context, state) => const NotificationScreen(),
+    ),
   ],
 );

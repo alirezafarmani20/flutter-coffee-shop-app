@@ -1,5 +1,6 @@
 import 'package:coffee_shop_applications/models/coffee_model.dart';
 import 'package:coffee_shop_applications/views/screens/coffee_detail_screen.dart';
+// Tests favorite list states and detail navigation.
 import 'package:coffee_shop_applications/views/screens/favorit_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
