@@ -1,6 +1,9 @@
 import 'package:coffee_shop_applications/controllers/coffee_controller.dart';
 import 'package:coffee_shop_applications/models/coffee_model.dart';
 import 'package:coffee_shop_applications/res/color.dart';
+import 'package:coffee_shop_applications/views/widgets/coffee_detail_widgets.dart';
+import 'package:coffee_shop_applications/views/widgets/coffee_purchase_bar.dart';
+import 'package:coffee_shop_applications/views/widgets/coffee_rating.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -127,25 +130,22 @@ class _CoffeeDetailScreenState extends State<CoffeeDetailScreen> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  _FeatureIcon(icon: Icons.delivery_dining),
+                  CoffeeFeatureIcon(icon: Icons.delivery_dining),
                   const SizedBox(width: 10),
-                  _FeatureIcon(icon: Icons.coffee),
+                  CoffeeFeatureIcon(icon: Icons.coffee),
                   const SizedBox(width: 10),
-                  _FeatureIcon(icon: Icons.local_drink),
+                  CoffeeFeatureIcon(icon: Icons.local_drink),
                 ],
               ),
               const SizedBox(height: 10),
               Row(
                 children: [
-                  const Icon(Icons.star, color: Color(0xffFBBE21), size: 22),
-                  const SizedBox(width: 6),
-                  Text(
-                    coffee.rate,
-                    style: const TextStyle(
-                      color: textColor,
-                      fontSize: 17,
-                      fontWeight: FontWeight.w700,
-                    ),
+                  CoffeeRating(
+                    rate: coffee.rate,
+                    iconSize: 22,
+                    fontSize: 17,
+                    textColor: textColor,
+                    spacing: 6,
                   ),
                   const SizedBox(width: 5),
                   const Text(
@@ -219,7 +219,7 @@ class _CoffeeDetailScreenState extends State<CoffeeDetailScreen> {
                     if (size != CoffeeSize.values.first)
                       const SizedBox(width: 16),
                     Expanded(
-                      child: _SizeOption(
+                      child: CoffeeSizeOption(
                         label: size.label,
                         selected: _selectedSize == size,
                         onTap: () => setState(() => _selectedSize = size),
@@ -233,140 +233,17 @@ class _CoffeeDetailScreenState extends State<CoffeeDetailScreen> {
         ),
       ),
       // Keep the purchase controls visible while scrolling.
-      bottomNavigationBar: Container(
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-        ),
-        child: SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 16, 24, 16),
-            child: Row(
-              children: [
-                Expanded(
-                  flex: 1,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'Price',
-                        style: TextStyle(color: mutedColor, fontSize: 14),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        '\$ ${coffee.price}',
-                        style: TextStyle(
-                          color: AppColor.primaryColor,
-                          fontSize: 19,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  flex: 2,
-                  child: SizedBox(
-                    height: 56,
-                    child: ElevatedButton(
-                      onPressed: () {
-                        controller.addToCart(coffee);
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Coffee added to cart'),
-                            duration: Duration(seconds: 1),
-                          ),
-                        );
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColor.primaryColor,
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                      ),
-                      child: const Text(
-                        'Buy Now',
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+      bottomNavigationBar: CoffeePurchaseBar(
+        price: coffee.price,
+        onBuy: () {
+          controller.addToCart(coffee);
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Coffee added to cart'),
+              duration: Duration(seconds: 1),
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// A small icon tile used for the coffee features.
-class _FeatureIcon extends StatelessWidget {
-  const _FeatureIcon({required this.icon});
-
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 44,
-      height: 44,
-      decoration: BoxDecoration(
-        color: const Color(0xffF5F5F5),
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Icon(icon, color: AppColor.primaryColor, size: 24),
-    );
-  }
-}
-
-/// A selectable button for one coffee size.
-class _SizeOption extends StatelessWidget {
-  const _SizeOption({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: selected ? const Color(0xffF9F2ED) : Colors.white,
-      borderRadius: BorderRadius.circular(13),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(13),
-        child: Container(
-          height: 40,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(13),
-            border: Border.all(
-              color: selected ? AppColor.primaryColor : const Color(0xffE3E3E3),
-              width: selected ? 1.2 : 1,
-            ),
-          ),
-          child: Text(
-            label,
-            style: TextStyle(
-              color: selected ? AppColor.primaryColor : const Color(0xff2A2A2A),
-              fontSize: 16,
-              fontWeight: selected ? FontWeight.w500 : FontWeight.w400,
-            ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }
