@@ -3,6 +3,7 @@ import 'package:coffee_shop_applications/views/widgets/app_widgets/app_button.da
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Welcomes the user and provides a route into the coffee catalog.
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
 

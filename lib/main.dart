@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'hive_registrar.g.dart';
 
+// Prepare local storage and controllers before showing the app.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
@@ -24,6 +25,7 @@ Future<void> main() async {
   runApp(const MyApp());
 }
 
+/// Sets up the app theme and route navigation.
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 

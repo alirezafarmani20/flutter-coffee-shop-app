@@ -2,6 +2,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Lets the user choose a saved location or use the device location.
 class SetLocation extends StatefulWidget {
   const SetLocation({
     super.key,
@@ -33,11 +34,13 @@ class _SetLocationState extends State<SetLocation> {
     _location = widget.initialLocation;
   }
 
+  /// Updates the displayed value and notifies the parent widget.
   void _selectLocation(String location) {
     setState(() => _location = location);
     widget.onLocationChanged?.call(location);
   }
 
+  /// Reads the device position and converts it to a city and country.
   Future<void> _useCurrentLocation() async {
     setState(() => _isLoading = true);
 
@@ -92,6 +95,7 @@ class _SetLocationState extends State<SetLocation> {
     }
   }
 
+  /// Opens the saved locations and current-location options.
   Future<void> _openLocationPicker() async {
     await showModalBottomSheet<void>(
       context: context,

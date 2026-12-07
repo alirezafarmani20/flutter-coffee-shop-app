@@ -3,6 +3,7 @@ import 'package:hive_ce/hive.dart';
 
 import '../models/category_model.dart';
 
+/// Manages saved categories and the currently selected category.
 class CategoryController extends GetxController {
   static const String boxName = 'categories';
 
@@ -22,6 +23,7 @@ class CategoryController extends GetxController {
     loadCategories();
   }
 
+  /// Adds starter categories when local storage is empty.
   Future<void> seedDefaultCategories() async {
     if (_categoryBox.isNotEmpty) return;
 
@@ -49,6 +51,7 @@ class CategoryController extends GetxController {
     ]);
   }
 
+  /// Loads categories and selects the first one when needed.
   void loadCategories() {
     categories.assignAll(_categoryBox.values);
     if (selectedCategory.value == null && categories.isNotEmpty) {
@@ -56,6 +59,7 @@ class CategoryController extends GetxController {
     }
   }
 
+  /// Makes a category active on the home screen.
   void selectCategory(CategoryModel category) {
     selectedCategory.value = category;
   }

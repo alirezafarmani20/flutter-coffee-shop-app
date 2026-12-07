@@ -1,5 +1,6 @@
 import 'package:flutter/animation.dart';
 
+/// Shared colors used across the app.
 class AppColor {
   static final Color primaryColor = const Color(0xffC67C4E);
   static final Color secondaryColor = const Color(0xffEDD6C8);

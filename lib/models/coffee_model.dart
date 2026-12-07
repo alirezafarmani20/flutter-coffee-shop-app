@@ -1,11 +1,10 @@
-// create a model for coffee
-
 import 'package:hive_ce/hive_ce.dart';
 
 import 'category_model.dart';
 
 part 'coffee_model.g.dart';
 
+/// Stores the details needed to display and order a coffee.
 @HiveType(typeId: 0)
 class CoffeeModel extends HiveObject {
   @HiveField(0)
@@ -40,7 +39,7 @@ class CoffeeModel extends HiveObject {
   });
 }
 
-// create enmus for coffee modle
+/// Available coffee sizes and their display labels.
 @HiveType(typeId: 2)
 enum CoffeeSize {
   @HiveField(0)

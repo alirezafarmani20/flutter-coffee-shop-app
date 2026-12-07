@@ -5,10 +5,12 @@ import '../models/category_model.dart';
 import '../models/coffee_model.dart';
 import '../models/order_model.dart';
 
+/// Manages coffee data, favorites, and cart items.
 class CoffeeController extends GetxController {
   static const String boxName = 'coffees';
 
   final RxList<CoffeeModel> coffees = <CoffeeModel>[].obs;
+  final RxList<CoffeeModel> favoriteCoffees = <CoffeeModel>[].obs;
   final RxList<OrderItemModel> cartItems = <OrderItemModel>[].obs;
   late final Box<CoffeeModel> _coffeeBox;
 
@@ -24,6 +26,7 @@ class CoffeeController extends GetxController {
     loadCoffees();
   }
 
+  /// Adds sample coffees that are missing from local storage.
   Future<void> seedDefaultCoffees() async {
     final categoryBox = Hive.box<CategoryModel>('categories');
     CategoryModel category(String title) {
@@ -52,6 +55,7 @@ class CoffeeController extends GetxController {
         .map((coffee) => coffee.title)
         .toSet();
 
+    // Create sample products for each coffee category.
     final coffeesToAdd = <CoffeeModel>[
       for (var i = 1; i <= 10; i++)
         CoffeeModel(
@@ -113,6 +117,7 @@ class CoffeeController extends GetxController {
     }
   }
 
+  /// Refreshes the observable coffee list from local storage.
   void loadCoffees() {
     coffees.assignAll(_coffeeBox.values);
   }
@@ -142,6 +147,21 @@ class CoffeeController extends GetxController {
         .toList();
   }
 
+  /// Checks whether a coffee is in the favorites list.
+  bool isFavorite(CoffeeModel coffee) {
+    return favoriteCoffees.any((favorite) => favorite.title == coffee.title);
+  }
+
+  /// Adds a coffee to favorites or removes it if already saved.
+  void toggleFavorite(CoffeeModel coffee) {
+    if (isFavorite(coffee)) {
+      favoriteCoffees.removeWhere((favorite) => favorite.title == coffee.title);
+    } else {
+      favoriteCoffees.add(coffee);
+    }
+  }
+
+  /// Adds a coffee to the cart or increases its quantity.
   void addToCart(CoffeeModel coffee) {
     final existingIndex = cartItems.indexWhere(
       (item) => item.coffee.title == coffee.title,

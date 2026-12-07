@@ -1,7 +1,9 @@
 import 'package:coffee_shop_applications/res/color.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Shows the main app tabs and highlights the current section.
 class BottombavigationbarWidgets extends StatefulWidget {
   const BottombavigationbarWidgets({super.key});
 
@@ -23,6 +25,12 @@ class _BottombavigationbarWidgetsState
 
   @override
   Widget build(BuildContext context) {
+    final currentLocation = GoRouter.of(context)
+        .routeInformationProvider
+        .value
+        .uri
+        .path;
+
     return Container(
       height: 64 + MediaQuery.paddingOf(context).bottom,
       decoration: const BoxDecoration(
@@ -39,10 +47,24 @@ class _BottombavigationbarWidgetsState
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: List.generate(_icons.length, (index) {
-          final isSelected = index == _selectedIndex;
+          final isSelected = currentLocation == '/favorit'
+              ? index == 1
+              : currentLocation == '/home' && _selectedIndex < 2
+              ? index == 0
+              : index == _selectedIndex;
 
           return InkWell(
-            onTap: () => setState(() => _selectedIndex = index),
+            onTap: () {
+              if (index == 0) {
+                setState(() => _selectedIndex = 0);
+                context.go('/home');
+              } else if (index == 1) {
+                setState(() => _selectedIndex = 1);
+                context.go('/favorit');
+              } else {
+                setState(() => _selectedIndex = index);
+              }
+            },
             borderRadius: BorderRadius.circular(24),
             child: SizedBox(
               width: 64,

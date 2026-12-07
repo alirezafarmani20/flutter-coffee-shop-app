@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Shows coffees for the selected category and supports cart shortcuts.
 class ShowCofferrWidgets extends StatelessWidget {
   const ShowCofferrWidgets({super.key});
 
@@ -16,6 +17,7 @@ class ShowCofferrWidgets extends StatelessWidget {
     return Expanded(
       child: Obx(() {
         final selectedCategory = categoryController.selectedCategory.value;
+        // Filter products only when a category is selected.
         final filteredCoffees = selectedCategory == null
             ? controller.coffees
             : controller.coffeesInCategory(selectedCategory).obs;

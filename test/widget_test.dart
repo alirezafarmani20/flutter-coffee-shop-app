@@ -10,6 +10,7 @@ import 'package:coffee_shop_applications/res/string.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  // Check that the onboarding title and button are visible.
   testWidgets('Onboarding screen renders its main content', (
     WidgetTester tester,
   ) async {

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+/// A reusable button with configurable size and style.
 class AppButton extends StatelessWidget {
   const AppButton({
     super.key,

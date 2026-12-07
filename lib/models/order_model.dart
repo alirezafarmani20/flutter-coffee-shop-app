@@ -4,6 +4,7 @@ import 'coffee_model.dart';
 
 part 'order_model.g.dart';
 
+/// Stores an order's type, address, and items.
 @HiveType(typeId: 4)
 class OrderModel extends HiveObject {
   @HiveField(0)
@@ -22,6 +23,7 @@ class OrderModel extends HiveObject {
   });
 }
 
+/// The available ways to receive an order.
 @HiveType(typeId: 5)
 enum OrderType {
   @HiveField(0)
@@ -35,6 +37,7 @@ enum OrderType {
   final String label;
 }
 
+/// Stores a coffee and its quantity in an order.
 @HiveType(typeId: 6)
 class OrderItemModel extends HiveObject {
   @HiveField(0)

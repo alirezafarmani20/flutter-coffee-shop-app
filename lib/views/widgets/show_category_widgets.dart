@@ -3,6 +3,7 @@ import 'package:coffee_shop_applications/res/color.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Displays selectable coffee categories.
 class ShowCategoryWidgets extends StatefulWidget {
   const ShowCategoryWidgets({super.key});
 

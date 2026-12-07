@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+/// Provides a search field with optional change and submit callbacks.
 class SearchWidgets extends StatefulWidget {
   const SearchWidgets({
     super.key,
@@ -19,6 +20,7 @@ class SearchWidgets extends StatefulWidget {
 }
 
 class _SearchWidgetsState extends State<SearchWidgets> {
+  // Use the provided controller, or own one for this widget.
   late final TextEditingController _controller;
 
   @override

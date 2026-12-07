@@ -18,7 +18,6 @@ class CoffeeDetailScreen extends StatefulWidget {
 class _CoffeeDetailScreenState extends State<CoffeeDetailScreen> {
   // These values control the options shown on this screen.
   late CoffeeSize _selectedSize;
-  bool _isFavorite = false;
   bool _descriptionExpanded = false;
 
   @override
@@ -73,17 +72,20 @@ class _CoffeeDetailScreenState extends State<CoffeeDetailScreen> {
                     ),
                     SizedBox(
                       width: 48,
-                      child: IconButton(
-                        onPressed: () {
-                          setState(() => _isFavorite = !_isFavorite);
-                        },
-                        padding: EdgeInsets.zero,
-                        icon: Icon(
-                          _isFavorite ? Icons.favorite : Icons.favorite_border,
-                          size: 26,
-                          color: textColor,
-                        ),
-                      ),
+                      child: Obx(() {
+                        final isFavorite = controller.isFavorite(coffee);
+                        return IconButton(
+                          onPressed: () => controller.toggleFavorite(coffee),
+                          padding: EdgeInsets.zero,
+                          icon: Icon(
+                            isFavorite ? Icons.favorite : Icons.favorite_border,
+                            size: 26,
+                            color: isFavorite
+                                ? AppColor.primaryColor
+                                : textColor,
+                          ),
+                        );
+                      }),
                     ),
                   ],
                 ),
