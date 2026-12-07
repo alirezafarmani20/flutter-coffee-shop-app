@@ -1,6 +1,6 @@
 {
-    "name": "coffee_shop_applications",
-    "short_name": "coffee_shop_applications",
+    "name": "Coffee Shop",
+    "short_name": "Coffee Shop",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
